@@ -1,70 +1,156 @@
-# Getting Started with Create React App
+Document Signing System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Project Overview : Document Signing System is a web-based application which is deveper to upload pdf and can sign on that electronically or digitally. Only authorized can able to upload any pdf and sign on that and download. This appication have user dashboard which is only visible when user loggedIn. user can see all document on there and can sign an un signed document and download from there.
 
-## Available Scripts
+Features Implemented: 
+Authentication
+User Registration
+User Login
+JWT-based Authentication
+Secure Password Hashing using bcrypt
+Logout Functionality
+Document Management
+Upload PDF Documents
+Store Uploaded Documents
+View Uploaded Documents
+Download Documents
+Manage Personal Document Library
+Electronic Signatures
+Add Signature to Documents
+Save Signature Information
+Generate Signed PDF Documents
+Download Signed Documents
+Dashboard
+View All Documents
+Track Document Status
+Access Signed Documents
+Continue Pending Signing Workflows
+Security
+Protected Routes
+Authentication Middleware
+Password Encryption
+Cookie-Based Session Management
 
-In the project directory, you can run:
+Technology Stack
+Frontend
+React.js
+React Router
+Axios
+Material UI
+Tailwind CSS
+Backend
+Node.js
+Express.js
+JWT Authentication
+bcrypt
+Multer
+pdf-lib
+Database
+MongoDB
+Mongoose
+File Storage
+Local File Storage (uploads directory)
 
-### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Setup Instructions:
+Prerequisites
+Node.js (v18+ recommended)
+MongoDB
+Git
+Clone Repository
+git clone <repository-url>
+cd document-signing-system
+Backend Setup
+cd backend
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+npm install
 
-### `npm test`
+npm run dev
+Frontend Setup
+cd frontend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+npm install
 
-### `npm run build`
+Environment Variables
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create a .env file in the backend directory.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+PORT=5000
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+MONGODB_URL=mongodb://localhost:27017/document-signing
 
-### `npm run eject`
+JWT_SECRET=your_jwt_secret
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+COOKIE_SECRET=your_cookie_secret
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Architecture Overview
+Frontend
+Authentication Pages
+Dashboard
+Document Upload Module
+Document Viewer
+Signature Module
+Backend
+Authentication APIs
+Document APIs
+Signature APIs
+File Upload Service
+Database Layer
+Database
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+MongoDB stores:
 
-## Learn More
+User Information
+Document Metadata
+Signature Information
+Document Status
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Database Design
+Users Collection
+{
+  _id,
+  name,
+  email,
+  password,
+  createdAt
+}
+Documents Collection
+{
+  _id,
+  title,
+  fileUrl,
+  uploadedBy
+   signedPdf,
+  signatureImage,
+  status,
+  createdAt
+}
+Relationships
+One User → Many Documents
+One Document → One Uploaded Owner
+One Document → One Signature Record
+PI Overview
+Authentication
+Method	Endpoint	Description
+POST	/api/v1/user/signup	Register User
+POST	/api/v1/user/login	Login User
+GET	/api/v1/user/logout	Logout User
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Deployment Information
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+frontend :Netlify
+backend:vercel
+database: mongoDb atlas
+Future Improvements
+Cloud Storage Integration (AWS S3)
+Multi-Signer Support
+Email Notifications
+OTP Verification
+QR Code Document Verification
+Document Sharing
+Signature Templates
+Role-Based Access Control
+Real Digital Signature Certificates
+Mobile Application Support
+Version Control for Documents
