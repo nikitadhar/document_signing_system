@@ -1,7 +1,6 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import CssBaseline from '@mui/material/CssBaseline';
 import FormLabel from '@mui/material/FormLabel';
 import FormControl from '@mui/material/FormControl';
 import Link from '@mui/material/Link';
@@ -9,8 +8,6 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import ForgotPassword from '../components/ForgotPassword';
-// import ColorModeSelect from '../components/shared-theme/ColorModeSelect';
-// import Content from '../components/Content';
 import IconButton from '@mui/material/IconButton';
 import { Avatar } from '@mui/material';
 import { Card, SignContainer } from '../components/StyledComponents';
@@ -26,6 +23,7 @@ export default function Login(props) {
   const [passwordError, setPasswordError] = React.useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = React.useState('');
   const [open, setOpen] = React.useState(false);
+  const [user,setUser]=React.useState({email:"",password:""})
   const auth = useAuth();
   const navigate = useNavigate()
   
@@ -75,6 +73,15 @@ export default function Login(props) {
 
     return isValid;
   };
+  const handleClickOpen=()=>{
+    setOpen(true)
+  }
+  const handleForgetPassword=async()=>{
+    console.log("vdsf vkfdbufd")
+    await auth?.forgetPassword(user?.email, user?.password);
+    setOpen(false);
+    setUser({email:"",password:""})
+  }
   React.useEffect(() => {
     if (!auth?.user) {
       return navigate("/signIn");
@@ -82,8 +89,6 @@ export default function Login(props) {
   }, [auth]);
   return (
     <>
-      <CssBaseline enableColorScheme />
-      {/* <ColorModeSelect sx={{ position: 'fixed', top: '1rem', right: '1rem' }} /> */}
       <Stack
         direction={{ xs: 'column-reverse', md: 'row' }}
         sx={{
@@ -92,17 +97,12 @@ export default function Login(props) {
           m: 'auto',
         }}
       >
-        {/* <Content /> */}
         <SignContainer direction="column" sx={{ justifyContent: 'space-between' }}>
           <Card variant="outlined">
-            {/* <SitemarkIcon /> */}
             <Stack direction="row" spacing={2} justifyContent="center" useFlexGap>
-              <IconButton sx={{ p: 0, mr: 1 }}>
-                <Avatar alt="logo" src="images/logo.png" />
-              </IconButton>
               <Typography component="h1"
                 variant="h4"
-                sx={{ width: '100%' }}>Open Talk GPT</Typography>
+                sx={{ width: '100%' }}>Document Signing System</Typography>
             </Stack>
 
             <Typography
@@ -157,11 +157,7 @@ export default function Login(props) {
                   color={passwordError ? 'error' : 'primary'}
                 />
               </FormControl>
-              {/* <FormControlLabel
-                control={<Checkbox value="remember" color="primary" />}
-                label="Remember me"
-              /> */}
-              <ForgotPassword open={open} handleClose={handleClose} />
+              <ForgotPassword open={open} handleClose={handleClose} setUser={setUser} handleForgetPassword={handleForgetPassword} />
               <Button
                 type="submit"
                 fullWidth
@@ -170,7 +166,7 @@ export default function Login(props) {
               >
                 Sign in
               </Button>
-              {/* <Link
+              <Link
                 component="button"
                 type="button"
                 onClick={handleClickOpen}
@@ -178,26 +174,9 @@ export default function Login(props) {
                 sx={{ alignSelf: 'center' }}
               >
                 Forgot your password?
-              </Link> */}
+              </Link>
             </Box>
-            {/* <Divider>or</Divider> */}
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              {/* <Button
-              fullWidth
-              variant="outlined"
-              onClick={() => alert('Sign in with Google')}
-              startIcon={<GoogleIcon />}
-            >
-              Sign in with Google
-            </Button>
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={() => alert('Sign in with Facebook')}
-              startIcon={<FacebookIcon />}
-            >
-              Sign in with Facebook
-            </Button> */}
               <Typography sx={{ textAlign: 'center' }}>
                 Don&apos;t have an account?{' '}
                 <Link

@@ -4,6 +4,7 @@ import MainRoutes from './mainroutes/MainRoutes';
 import AppTheme from './components/shared-theme/AppTheme';
 import axios from "axios";
 import { Toaster } from 'react-hot-toast';
+export const baseURL= "http://localhost:5000";
 axios.defaults.baseURL = "http://localhost:5000/api/v1";
 // axios.defaults.baseURL = "https://open-talk-backend.onrender.com/api/v1";
 axios.defaults.withCredentials = true;
@@ -11,7 +12,7 @@ function App(props) {
   return (
     <div className='flex h-screen'>
       <AppTheme {...props}>
-        <Toaster position="top-right" />
+        <Toaster position="top-center" />
         <BrowserRouter>
           <MainRoutes />
         </BrowserRouter>

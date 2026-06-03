@@ -6,9 +6,9 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-import OutlinedInput from '@mui/material/OutlinedInput';
+import { TextField } from '@mui/material';
 
-function ForgotPassword({ open, handleClose }) {
+function ForgotPassword({ open, handleClose,setUser,handleForgetPassword }) {
   return (
     <Dialog
       open={open}
@@ -18,7 +18,8 @@ function ForgotPassword({ open, handleClose }) {
           component: 'form',
           onSubmit: (event) => {
             event.preventDefault();
-            handleClose();
+            event.stopPropagation();
+            handleForgetPassword();
           },
           sx: { backgroundImage: 'none' },
         },
@@ -29,24 +30,43 @@ function ForgotPassword({ open, handleClose }) {
         sx={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%' }}
       >
         <DialogContentText>
-          Enter your account&apos;s email address, and we&apos;ll send you a link to
-          reset your password.
+          Enter your account&apos;s email address, and new password.
         </DialogContentText>
-        <OutlinedInput
+       <TextField
+  autoFocus
+  required
+  label="Email address"
+  placeholder="Email address"
+  type="email"
+  fullWidth
+  onChange={(e) =>
+    setUser((prev) => ({
+      ...prev,
+      email: e.target.value,
+    }))
+  }
+/>
+          <TextField
           autoFocus
           required
           margin="dense"
-          id="email"
-          name="email"
-          label="Email address"
-          placeholder="Email address"
-          type="email"
+          id="password"
+          name="Password"
+          label="Password"
+          placeholder="Password"
+          type="password"
           fullWidth
+          onChange={(e) =>
+    setUser((prev) => ({
+      ...prev,
+      password: e.target.value,
+    }))
+  }
         />
       </DialogContent>
       <DialogActions sx={{ pb: 3, px: 3 }}>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button variant="contained" type="submit">
+        <Button variant="contained" type="submit"  >
           Continue
         </Button>
       </DialogActions>

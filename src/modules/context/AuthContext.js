@@ -4,7 +4,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import { checkAuthStatus, loginUser, logoutUser, signupUser } from "../../services/api_services";
+import { checkAuthStatus, forget_password, loginUser, logoutUser, signupUser } from "../../services/api_services";
 
 
 
@@ -62,6 +62,11 @@ export const AuthProvider = ({ children }) => {
       setIsLoggedIn(true);
     }
   };
+  
+  const forgetPassword = async (email, password) => {
+    const data = await forget_password(email, password);
+  }
+  
 
   const logout = async () => {
     await logoutUser();
@@ -78,6 +83,7 @@ export const AuthProvider = ({ children }) => {
     login,
     logout,
     signup,
+    forgetPassword
   };
 
   return (

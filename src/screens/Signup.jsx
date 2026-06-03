@@ -6,16 +6,12 @@ import FormControl from '@mui/material/FormControl';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-// import ColorModeSelect from '../components/shared-theme/ColorModeSelect';
-// import Content from '../components/Content';
 import { useNavigate } from 'react-router-dom';
 import IconButton from '@mui/material/IconButton';
 import { Avatar } from '@mui/material';
 import { Card, SignContainer } from '../components/StyledComponents';
 import { useAuth } from '../modules/context/AuthContext';
 import toast from 'react-hot-toast';
-
-
 
 
 export default function Signup(props) {
@@ -77,18 +73,11 @@ export default function Signup(props) {
       password: data.get('password'),
     }
     const res = await auth?.signup(user.name, user.email, user.password);
-    console.log("res",res)
-    if (res?.statusCode === 201) {
        toast.success("Signed Up Successfully");
-      // showSnackbar(
-      //   "registered Successful!",
-      //   "success"
-      // )
       document.getElementById('email').remove();
       document.getElementById('password').remove();
       document.getElementById('name').remove();
       navigate("/dashboard")
-    }
   };
 
   return (
