@@ -13,6 +13,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
+import { baseURL } from '../App';
 // import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 export default function Dashboard() {
   const [title, setTitle] = useState("");
@@ -94,10 +95,11 @@ export default function Dashboard() {
       console.error(error);
     }
   }
-  const handleOpenPdf = (pdf) => {
+  const handleOpenPdf = (url) => {
     setOpenPdf(true)
-    setSelectedPdf(pdf)
-  }
+    setSelectedPdf(url)
+};
+ 
   const handleClosePdf = () => {
     setOpenPdf(false)
     setSelectedPdf(null)
@@ -212,8 +214,17 @@ export default function Dashboard() {
                     {row?.status == "Pending" ?
                       <Tooltip title="Sign Document">  <IconButton onClick={() => handleClickOpen(row?._id)}> <BorderColorOutlinedIcon /></IconButton></Tooltip> :
                       <Tooltip title="Download Document">   <IconButton onClick={() => handleDownloadDocument(row?._id)}><DownloadOutlinedIcon /></IconButton></Tooltip>}
-                    <Tooltip title="view Document"> <IconButton onClick={() => handleOpenPdf(row?.signedPdf ? row?.signedPdf : row?.fileUrl)}><RemoveRedEyeOutlinedIcon /></IconButton> </Tooltip>
-                  </TableCell>
+<Tooltip title="View Document">
+  <IconButton
+    onClick={() =>
+      handleOpenPdf(
+        `${baseURL}/api/v1/doc/view/${row._id}`
+      )
+    }
+  >
+    <RemoveRedEyeOutlinedIcon />
+  </IconButton>
+</Tooltip>                  </TableCell>
                 </TableRow>
               );
             })}
