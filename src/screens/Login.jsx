@@ -180,7 +180,7 @@ export default function Login(props) {
               <Typography sx={{ textAlign: 'center' }}>
                 Don&apos;t have an account?{' '}
                 <Link
-                  href="/signUp"
+                  href="/signup"
                   variant="body2"
                   sx={{ alignSelf: 'center' }}
                 >

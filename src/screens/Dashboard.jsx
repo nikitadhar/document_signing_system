@@ -39,10 +39,12 @@ export default function Dashboard() {
     }
     try {
       setLoading(true);
+      console.log("auth...",auth?.user?.userId)
       const formData = new FormData();
-      formData.append("title", title); formData.append("pdf", file);
-      const response = await axios.post(`/doc/upload/${auth?.user?.userId}`, formData, { withCredentials: true, headers: { "Content-Type": "multipart/form-data", }, }); console.log(response.data);
-      toast.error("Document uploaded successfully");
+      formData.append("title", title); 
+      formData.append("pdf", file);
+      const response = await axios.post(`/doc/upload/${auth?.user?.userId}`, formData, { withCredentials: true, headers: { "Content-Type": "multipart/form-data", }, }); 
+      toast.success("Document uploaded successfully");
       getAllDocumentsByUserId();
       setTitle("");
       setFile(null);
@@ -147,7 +149,6 @@ export default function Dashboard() {
         </IconButton>
         </Tooltip>
       </div>
-      {console.log("docCount...",docCount)}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard title="Total Documents" value={docCount?.totalDocuments} />
         <StatCard title="Pending" value={docCount?.pending} />
