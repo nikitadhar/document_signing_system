@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { StatCard } from '../components/StyledComponents'
-import { Box, Button, IconButton, Table, TableBody, TableCell, TableHead, TableRow, Tooltip, Typography } from '@mui/material'
+import { Box, Button, Card, CardContent, IconButton, Table, TableBody, TableCell, TableHead, TableRow, Tooltip, Typography } from '@mui/material'
 import { styled } from '@mui/material/styles';
 import axios from "axios";
 import { useAuth } from '../modules/context/AuthContext';
@@ -208,6 +208,26 @@ export default function Dashboard() {
                   <TableCell >
                     {row?.status}
                   </TableCell>
+                   <TableCell >
+                  <Card>
+  <CardContent>
+  
+ <Tooltip
+  title={row?.aiSummary}
+  arrow
+>
+  <Typography
+    sx={{
+      cursor: "pointer",
+    }}
+  >
+    {row?.aiSummary?.slice(0, 80)}
+    {row?.aiSummary?.length > 80 &&
+      "... Read More"}
+  </Typography>
+</Tooltip>
+  </CardContent>
+</Card></TableCell>
                   <SignDoc open={open} setSignature={setSignature} handleClose={handleClose} handleSignature={handleSignature} />
                   <PdfViewer open={openPdf} selectedPdf={selectedPdf} handleClose={handleClosePdf} />
                   <TableCell>
